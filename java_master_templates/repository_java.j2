@@ -1,0 +1,7 @@
+package {{ package_base }}.repository;
+
+import {{ package_base }}.entity.{{ class_name }}Entity;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface {{ class_name }}Repository extends JpaRepository<{{ class_name }}Entity, {{ pk_type }}> {
+}

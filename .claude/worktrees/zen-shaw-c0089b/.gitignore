@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.pyc
+.cursor/config.yaml
+.cursor/mcp.json
+node_modules/
+tools/export/.cache/
+validator/results/
+evals/product/results/*
+!evals/product/results/.gitkeep
+artifacts/audit/*
+!artifacts/audit/.gitkeep
+artifacts/brd/*
+!artifacts/brd/.gitkeep
+artifacts/intake/transcripts/*
+!artifacts/intake/transcripts/.gitkeep

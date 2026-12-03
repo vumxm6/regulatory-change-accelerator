@@ -1,0 +1,42 @@
+# Sample variable schema for java_master_templates.
+# Test-only keys: java_test_templates/test-variable-schema.yaml.
+profile: kit-sample
+
+shared_variables:
+  implementation_module_root:
+    required: true
+    example: modules/api
+  package_base:
+    required: true
+    example: com.example.app
+  package_path:
+    required: false
+    description: Derived from package_base when omitted
+  class_name:
+    required: true
+  table_name:
+    required: true
+  resource_path:
+    required: true
+  pk_column:
+    required: true
+  pk_type:
+    required: true
+    example: Long
+  api_version:
+    default: v1
+  fields:
+    required: true
+    description: List of {name, java_type, primary_key, not_blank}
+
+hybrid_policy:
+  template_owned:
+    - Layering Controller, Service, Repository, Entity, Request, Response
+    - Spring annotations and /api/{{api_version}}/{{resource_path}}
+    - Field list copied from vars only
+  agent_owned:
+    - Methods inside AGENT-OWNED DOMAIN markers with behavior_id and source_path
+    - ValidationRule types when a cited rule requires them
+  forbidden:
+    - Rewrite controller mappings or add uncited controller methods
+    - Invent columns, paths, or error semantics

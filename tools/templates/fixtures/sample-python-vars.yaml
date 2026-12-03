@@ -1,0 +1,44 @@
+implementation_module_root: modules/api
+package_base: app.widgets
+class_name: Widget
+table_name: widgets
+resource_path: widgets
+pk_column: id
+pk_type: Long
+python_pk_type: int
+api_version: v1
+fields:
+  - name: id
+    java_type: Long
+    python_type: int
+    primary_key: true
+  - name: name
+    java_type: String
+    python_type: str
+    not_blank: true
+story_id: US-001
+situations:
+  - case_id: TC-WIDGET-LIST
+    rule_id: FR-001
+    kind: positive
+    slug: list
+    target: controller
+    input: none
+    path: GET /api/v1/widgets
+    expected: "200"
+  - case_id: TC-WIDGET-NAME-BLANK
+    rule_id: BR-001
+    kind: negative
+    slug: reject_blank_name
+    target: controller
+    input: name empty
+    path: POST /api/v1/widgets
+    expected: "400 name"
+  - case_id: TC-WIDGET-LIST-SVC
+    rule_id: FR-001
+    kind: positive
+    slug: list
+    target: service
+    input: none
+    path: WidgetService.list
+    expected: mapped responses

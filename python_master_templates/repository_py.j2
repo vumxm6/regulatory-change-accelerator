@@ -1,0 +1,11 @@
+from {{ package_base }}.schema import {{ class_name }}Create, {{ class_name }}Read
+
+
+class {{ class_name }}Repository:
+    def list_all(self) -> list[{{ class_name }}Read]:
+        return []
+
+    def insert(self, row: {{ class_name }}Create, {{ pk_column }}: {{ python_pk_type }}) -> {{ class_name }}Read:
+        payload = row.model_dump()
+        payload["{{ pk_column }}"] = {{ pk_column }}
+        return {{ class_name }}Read(**payload)

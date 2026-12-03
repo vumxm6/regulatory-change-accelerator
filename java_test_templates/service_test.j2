@@ -1,0 +1,18 @@
+package {{ package_base }}.service;
+
+import org.junit.jupiter.api.Test;
+
+/** Story {{ story_id }}. One method per service situation. */
+class {{ class_name }}ServiceTest {
+{% for situation in situations if situation.target == 'service' %}
+
+    /** {{ situation.case_id }} {{ situation.kind }} {{ situation.rule_id }} expected {{ situation.expected }} */
+    @Test
+    void {{ situation.slug }}() {
+        // path: {{ situation.path }}
+        // input: {{ situation.input }}
+        // === AGENT-OWNED TEST ===
+        // === END AGENT-OWNED TEST ===
+    }
+{% endfor %}
+}

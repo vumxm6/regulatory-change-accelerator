@@ -1,0 +1,14 @@
+version: v1
+profile: kit-sample
+on_unresolvable: FAIL
+
+mappings:
+  - layer: router-test
+    template: router_test_py.j2
+    output: "{{ implementation_module_root }}/tests/test_{{ resource_path }}_router.py"
+    compare: strip_agent_owned
+
+  - layer: service-test
+    template: service_test_py.j2
+    output: "{{ implementation_module_root }}/tests/test_{{ resource_path }}_service.py"
+    compare: strip_agent_owned

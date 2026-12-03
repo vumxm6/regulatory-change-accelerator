@@ -1,0 +1,40 @@
+# Sample Java registry. profile kit-sample selects the starter-kit self-test.
+version: v1
+profile: kit-sample
+on_unresolvable: FAIL
+
+mappings:
+  - layer: controller
+    template: controller_java.j2
+    output: "{{ implementation_module_root }}/src/main/java/{{ package_path }}/controller/{{ class_name }}Controller.java"
+    compare: full
+
+  - layer: service
+    template: service_java.j2
+    output: "{{ implementation_module_root }}/src/main/java/{{ package_path }}/service/{{ class_name }}Service.java"
+    compare: strip_agent_owned
+
+  - layer: entity
+    template: entity_java.j2
+    output: "{{ implementation_module_root }}/src/main/java/{{ package_path }}/entity/{{ class_name }}Entity.java"
+    compare: full
+
+  - layer: repository
+    template: repository_java.j2
+    output: "{{ implementation_module_root }}/src/main/java/{{ package_path }}/repository/{{ class_name }}Repository.java"
+    compare: full
+
+  - layer: request-dto
+    template: request_dto_java.j2
+    output: "{{ implementation_module_root }}/src/main/java/{{ package_path }}/dto/{{ class_name }}Request.java"
+    compare: full
+
+  - layer: response-dto
+    template: response_dto_java.j2
+    output: "{{ implementation_module_root }}/src/main/java/{{ package_path }}/dto/{{ class_name }}Response.java"
+    compare: full
+
+agent_driven_types:
+  - validation_rule
+  - domain_service
+  - extra_service_method

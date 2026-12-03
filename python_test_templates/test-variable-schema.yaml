@@ -1,0 +1,94 @@
+# Test template variable schema
+# Extends python_master_templates/module-variable-schema.yaml.
+# One vars file drives production and these registry tests.
+
+extends: python_master_templates/module-variable-schema.yaml
+profile: kit-sample
+
+shared_variables:
+  implementation_module_root:
+    description: Module root prefixed on every test output path
+    required: true
+    example: modules/api
+  package_base:
+    description: Importable Python package. Tests import this package; they do not invent another.
+    required: true
+    example: app.widgets
+  package_path:
+    description: Slash form of package_base. Derived from package_base when omitted.
+    required: false
+    example: app/widgets
+  class_name:
+    description: Resource class name imported by the service test
+    required: true
+    example: Widget
+  resource_path:
+    description: URL segment and pytest function suffix. Tests must not change it.
+    required: true
+    example: widgets
+  api_version:
+    description: API version segment. Default v1.
+    required: false
+    default: v1
+  table_name:
+    description: Persistence table. Copied from the module vars. Tests do not invent a second table.
+    required: true
+  pk_column:
+    required: true
+    example: id
+  python_pk_type:
+    description: Python primary-key type used by the repository under test
+    required: true
+    example: int
+  fields:
+    description: |
+      Same list as the module schema. Each item is
+      {name, python_type, primary_key}.
+      Do not add a column here that is absent from the module vars.
+    required: true
+
+test_specific_variables:
+  story_id:
+    description: Story or FR/BR id printed in the traceability header
+    required: true
+    example: US-001
+  situations:
+    description: |
+      One entry for every situation the FR/BR names. Do not stop at one case per rule.
+      Each item: case_id, rule_id, kind (positive|negative|boundary|gate),
+      slug (Python identifier), target (controller|service), input, path, expected.
+    required: true
+    example:
+      - case_id: TC-WIDGET-LIST
+        rule_id: FR-001
+        kind: positive
+        slug: list
+        target: controller
+        input: none
+        path: GET /api/v1/widgets
+        expected: "200"
+  ir_hash:
+    description: sha256 of the variable context. render_check.py computes this when omitted.
+    required: false
+
+render_outputs:
+  router-test:
+    file: "test_{{ resource_path }}_router.py"
+    path: tests/
+  service-test:
+    file: "test_{{ resource_path }}_service.py"
+    path: tests/
+
+hybrid_policy:
+  template_owned:
+    - One test function per situations item whose target matches this file
+    - Function name is test_<slug>_<resource_path>. case_id is in the docstring
+  agent_owned:
+    - The assertion inside AGENT-OWNED TEST. The case_id must exist on that situation row
+  render_check: tools/templates/render_check.py --lang python --check test
+
+forbidden_in_templates:
+  - time.sleep(
+  - random.Random(
+  - datetime.now(
+  - uuid.uuid4(

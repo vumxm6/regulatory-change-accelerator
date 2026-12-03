@@ -1,0 +1,14 @@
+version: v1
+profile: kit-sample
+on_unresolvable: FAIL
+
+mappings:
+  - layer: unit-controller
+    template: controller_test.j2
+    output: "{{ implementation_module_root }}/src/test/java/{{ package_path }}/controller/{{ class_name }}ControllerTest.java"
+    compare: strip_agent_owned
+
+  - layer: unit-service
+    template: service_test.j2
+    output: "{{ implementation_module_root }}/src/test/java/{{ package_path }}/service/{{ class_name }}ServiceTest.java"
+    compare: strip_agent_owned

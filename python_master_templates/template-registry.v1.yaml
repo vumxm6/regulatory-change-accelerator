@@ -1,0 +1,29 @@
+version: v1
+profile: kit-sample
+on_unresolvable: FAIL
+
+mappings:
+  - layer: router
+    template: router_py.j2
+    output: "{{ implementation_module_root }}/{{ package_path }}/router.py"
+    compare: full
+
+  - layer: service
+    template: service_py.j2
+    output: "{{ implementation_module_root }}/{{ package_path }}/service.py"
+    compare: strip_agent_owned
+
+  - layer: schema
+    template: schema_py.j2
+    output: "{{ implementation_module_root }}/{{ package_path }}/schema.py"
+    compare: full
+
+  - layer: repository
+    template: repository_py.j2
+    output: "{{ implementation_module_root }}/{{ package_path }}/repository.py"
+    compare: full
+
+agent_driven_types:
+  - validation_rule
+  - domain_service
+  - extra_service_method

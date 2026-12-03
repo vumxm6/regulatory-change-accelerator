@@ -1,0 +1,16 @@
+from fastapi import APIRouter
+
+from {{ package_base }}.schema import {{ class_name }}Create, {{ class_name }}Read
+from {{ package_base }}.service import {{ class_name }}Service
+
+router = APIRouter(prefix="/api/{{ api_version }}/{{ resource_path }}")
+
+
+@router.get("", response_model=list[{{ class_name }}Read])
+def list_{{ resource_path }}() -> list[{{ class_name }}Read]:
+    return {{ class_name }}Service().list()
+
+
+@router.post("", response_model={{ class_name }}Read, status_code=201)
+def create_{{ resource_path }}(body: {{ class_name }}Create) -> {{ class_name }}Read:
+    return {{ class_name }}Service().create(body)

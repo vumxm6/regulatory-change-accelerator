@@ -1,0 +1,14 @@
+"""Story {{ story_id }}. One function per controller situation."""
+
+from {{ package_base }}.router import list_{{ resource_path }}
+{% for situation in situations if situation.target == 'controller' %}
+
+
+def test_{{ situation.slug }}_{{ resource_path }}() -> None:
+    """{{ situation.case_id }} {{ situation.kind }} {{ situation.rule_id }} expected {{ situation.expected }}."""
+    assert callable(list_{{ resource_path }})
+    # path: {{ situation.path }}
+    # input: {{ situation.input }}
+    # === AGENT-OWNED TEST ===
+    # === END AGENT-OWNED TEST ===
+{% endfor %}

@@ -1,0 +1,40 @@
+# Sample variable schema for python_master_templates.
+# Test-only keys: python_test_templates/test-variable-schema.yaml.
+profile: kit-sample
+
+shared_variables:
+  implementation_module_root:
+    required: true
+    example: modules/api
+  package_base:
+    required: true
+    example: app.widgets
+  package_path:
+    required: false
+  class_name:
+    required: true
+  resource_path:
+    required: true
+  table_name:
+    required: true
+  pk_column:
+    required: true
+  python_pk_type:
+    required: true
+    example: int
+  api_version:
+    default: v1
+  fields:
+    required: true
+    description: List of {name, python_type, primary_key}
+
+hybrid_policy:
+  template_owned:
+    - Layering router, service, schema, repository
+    - APIRouter prefix /api/{{api_version}}/{{resource_path}}
+    - Pydantic fields copied from vars only
+  agent_owned:
+    - Statements inside AGENT-OWNED DOMAIN markers with behavior_id and source_path
+  forbidden:
+    - Rewrite the router prefix or add uncited routes
+    - Invent columns, paths, or error semantics

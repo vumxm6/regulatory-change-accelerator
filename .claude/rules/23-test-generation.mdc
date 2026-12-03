@@ -1,0 +1,20 @@
+---
+description: Template-owned API test generation
+globs:
+  - "**/*Test.java"
+  - "**/*IT.java"
+  - "**/test_*.py"
+  - "**/docs/test-cases.md"
+alwaysApply: false
+---
+
+# Test Generation
+
+- Registry templates (`java_test_templates/`, `python_test_templates/`) own class structure only. Detailed steps and expected results live in `docs/test-cases.md` and must pass `generic-step-denylist.md` (at least two concrete steps; expected result names a status, field, or error code).
+- Agents extract variables; `java_test_templates/` (`--java`) or `python_test_templates/` (`--python`) own registry test structure.
+- Stop on `# AMBIGUITY` — do not invent test structure.
+- Java registry tests forbid `Thread.sleep()`, `new Random()`, `LocalDateTime.now()`, `UUID.randomUUID()`.
+- Python registry tests forbid `time.sleep()`, `random.Random()`, `datetime.now()`, `uuid.uuid4()`.
+- Agent-owned extras are `AGENT-OWNED TEST` blocks whose IDs exist in `docs/test-cases.md`.
+- Persist/reuse `artifacts/templates/<resource>-vars.yaml`. `tools/templates/render_check.py --check test` must PASS before DoD.
+- `/implement-api` writes slice test cases + BR coverage, then scripts, then runs tests (ASSUMPTION-PCC-002 — not blocked by expand PASS). `/expand-test-coverage` expands remaining FR/BR **design** only. Gap scripts for remaining FR/BR run on `/run-tests` after package **Approved**. There is no public `/generate-junit-api-tests` command.

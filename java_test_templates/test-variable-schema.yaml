@@ -1,0 +1,94 @@
+# Test template variable schema
+# Extends java_master_templates/module-variable-schema.yaml.
+# One vars file drives production and these registry tests.
+
+extends: java_master_templates/module-variable-schema.yaml
+profile: kit-sample
+
+shared_variables:
+  implementation_module_root:
+    description: Module root prefixed on every test output path
+    required: true
+    example: modules/api
+  package_base:
+    description: Java package prefix. Tests import this package; they do not invent another.
+    required: true
+    example: com.example.app
+  package_path:
+    description: Dot-to-slash package path. Derived from package_base when omitted.
+    required: false
+    example: com/example/app
+  class_name:
+    description: Resource class name. Test class is {{ class_name }}ControllerTest or {{ class_name }}ServiceTest.
+    required: true
+    example: Widget
+  resource_path:
+    description: URL segment under /api/{{ api_version }}/. Tests must not change it.
+    required: true
+    example: widgets
+  api_version:
+    description: API version segment. Default v1.
+    required: false
+    default: v1
+  table_name:
+    description: Persistence table. Copied from the module vars. Tests do not invent a second table.
+    required: true
+  pk_column:
+    required: true
+    example: id
+  pk_type:
+    description: Java primary-key type used by the repository under test
+    required: true
+    example: Long
+  fields:
+    description: |
+      Same list as the module schema. Each item is
+      {name, java_type, primary_key, not_blank}.
+      Do not add a column here that is absent from the module vars.
+    required: true
+
+test_specific_variables:
+  story_id:
+    description: Story or FR/BR id printed in the traceability header
+    required: true
+    example: US-001
+  situations:
+    description: |
+      One entry for every situation the FR/BR names. Do not stop at one case per rule.
+      Each item: case_id, rule_id, kind (positive|negative|boundary|gate),
+      slug (Java identifier), target (controller|service), input, path, expected.
+    required: true
+    example:
+      - case_id: TC-WIDGET-LIST
+        rule_id: FR-001
+        kind: positive
+        slug: list
+        target: controller
+        input: none
+        path: GET /api/v1/widgets
+        expected: "200"
+  ir_hash:
+    description: sha256 of the variable context. render_check.py computes this when omitted.
+    required: false
+
+render_outputs:
+  unit-controller:
+    file: "{{ class_name }}ControllerTest.java"
+    path: "src/test/java/{{ package_path }}/controller/"
+  unit-service:
+    file: "{{ class_name }}ServiceTest.java"
+    path: "src/test/java/{{ package_path }}/service/"
+
+hybrid_policy:
+  template_owned:
+    - One @Test method per situations item whose target matches this class
+    - Method name is the situation slug. case_id is in the method comment
+  agent_owned:
+    - The assertion inside AGENT-OWNED TEST. The case_id must exist on that situation row
+  render_check: tools/templates/render_check.py --lang java --check test
+
+forbidden_in_templates:
+  - Thread.sleep(
+  - new Random(
+  - LocalDateTime.now(
+  - UUID.randomUUID(

@@ -1,0 +1,14 @@
+"""Story {{ story_id }}. One function per service situation."""
+
+from {{ package_base }}.service import {{ class_name }}Service
+{% for situation in situations if situation.target == 'service' %}
+
+
+def test_{{ situation.slug }}_{{ resource_path }}() -> None:
+    """{{ situation.case_id }} {{ situation.kind }} {{ situation.rule_id }} expected {{ situation.expected }}."""
+    assert callable({{ class_name }}Service.list)
+    # path: {{ situation.path }}
+    # input: {{ situation.input }}
+    # === AGENT-OWNED TEST ===
+    # === END AGENT-OWNED TEST ===
+{% endfor %}

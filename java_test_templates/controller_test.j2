@@ -1,0 +1,18 @@
+package {{ package_base }}.controller;
+
+import org.junit.jupiter.api.Test;
+
+/** Story {{ story_id }}. One method per controller situation. */
+class {{ class_name }}ControllerTest {
+{% for situation in situations if situation.target == 'controller' %}
+
+    /** {{ situation.case_id }} {{ situation.kind }} {{ situation.rule_id }} expected {{ situation.expected }} */
+    @Test
+    void {{ situation.slug }}() {
+        // path: {{ situation.path }}
+        // input: {{ situation.input }}
+        // === AGENT-OWNED TEST ===
+        // === END AGENT-OWNED TEST ===
+    }
+{% endfor %}
+}

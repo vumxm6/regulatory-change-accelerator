@@ -1,0 +1,17 @@
+---
+description: Backend FastAPI (Python)
+globs:
+  - modules/api/**/*.py
+  - modules/python/**/*.py
+---
+
+# Backend Python
+
+- Stack for `/implement-api --python`: Python 3.11, FastAPI, per `docs/architecture/stack-conventions.md`.
+- Render `python_master_templates/` and `python_test_templates/`. `tools/templates/render_check.py --lang python` must PASS. Cited logic only in `AGENT-OWNED DOMAIN` markers.
+- Layering: router → service → repository. Pydantic models live in `schema.py`. Validate at the schema boundary.
+- Router prefix stays `/api/{{api_version}}/{{resource_path}}` from the vars file. Do not add uncited routes.
+- Persist OpenAPI alignment via api-agent contract sync during `/implement-api`. Field names match the OpenAPI schemas.
+- Pytest registry tests are required. Cite `docs/test-cases.md` ids. Coverage floor is `config.yaml` `quality_gates.api_unit_line_coverage_min`.
+- Registry tests must not use `time.sleep()`, `random.Random()`, `datetime.now()`, or `uuid.uuid4()`.
+- No secrets in source or tests. Mask PII in logs.

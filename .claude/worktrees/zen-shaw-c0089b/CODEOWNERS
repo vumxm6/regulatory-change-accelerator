@@ -1,0 +1,7 @@
+# L4-04: gate files need review to lower quality bars
+pom.xml @factory-maintainers
+**/jacoco.xml @factory-maintainers
+.github/workflows/** @factory-maintainers
+.cursor/config.yaml @factory-maintainers
+.cursor/scope.yaml @factory-maintainers
+.cursor/rules/07-testing-and-quality.mdc @factory-maintainers

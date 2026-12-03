@@ -1,0 +1,39 @@
+package {{ package_base }}.service;
+
+import {{ package_base }}.dto.{{ class_name }}Request;
+import {{ package_base }}.dto.{{ class_name }}Response;
+import {{ package_base }}.entity.{{ class_name }}Entity;
+import {{ package_base }}.repository.{{ class_name }}Repository;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class {{ class_name }}Service {
+
+    private final {{ class_name }}Repository repository;
+
+    public {{ class_name }}Service({{ class_name }}Repository repository) {
+        this.repository = repository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<{{ class_name }}Response> list() {
+        return repository.findAll().stream().map(this::toResponse).toList();
+    }
+
+    @Transactional
+    public {{ class_name }}Response create({{ class_name }}Request request) {
+        // === AGENT-OWNED DOMAIN (cited only) ===
+        throw new UnsupportedOperationException("cited persistence");
+        // === END AGENT-OWNED DOMAIN ===
+    }
+
+    private {{ class_name }}Response toResponse({{ class_name }}Entity entity) {
+        {{ class_name }}Response response = new {{ class_name }}Response();
+{% for field in fields %}
+        response.set{{ field.name[:1] | upper }}{{ field.name[1:] }}(entity.get{{ field.name[:1] | upper }}{{ field.name[1:] }}());
+{% endfor %}
+        return response;
+    }
+}

@@ -1,0 +1,12 @@
+from {{ package_base }}.repository import {{ class_name }}Repository
+from {{ package_base }}.schema import {{ class_name }}Create, {{ class_name }}Read
+
+
+class {{ class_name }}Service:
+    def list(self) -> list[{{ class_name }}Read]:
+        return {{ class_name }}Repository().list_all()
+
+    def create(self, body: {{ class_name }}Create) -> {{ class_name }}Read:
+        # === AGENT-OWNED DOMAIN (cited only) ===
+        raise NotImplementedError("cited persistence")
+        # === END AGENT-OWNED DOMAIN ===
